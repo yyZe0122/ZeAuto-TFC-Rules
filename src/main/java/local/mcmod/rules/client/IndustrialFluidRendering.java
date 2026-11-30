@@ -9,6 +9,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.model.DynamicFluidContainerModel;
+import net.neoforged.neoforge.fluids.FluidType;
 
 @EventBusSubscriber(modid = "mc_mod_rules", value = Dist.CLIENT)
 public final class IndustrialFluidRendering {
@@ -17,6 +18,8 @@ public final class IndustrialFluidRendering {
         metal(event, IndustrialMaterials.INDUSTRIAL, 0xffc99c73);
         metal(event, IndustrialMaterials.TUNGSTEN, 0xffa7b3be);
         metal(event, IndustrialMaterials.CHROMATIC, 0xffba88e2);
+        oil(event, IndustrialMaterials.FURNACE_COAL_TAR.getType(), 0xff392820);
+        oil(event, IndustrialMaterials.SHALE_FUEL_OIL.getType(), 0xff50351d);
     }
 
     @SubscribeEvent
@@ -28,5 +31,10 @@ public final class IndustrialFluidRendering {
     private static void metal(RegisterClientExtensionsEvent event, IndustrialMaterials.Metal metal, int color) {
         event.registerFluidType(new FluidRendererExtension(color, ClientEventHandler.MOLTEN_STILL,
             ClientEventHandler.MOLTEN_FLOW, null, null), metal.liquid.getType());
+    }
+
+    private static void oil(RegisterClientExtensionsEvent event, FluidType type, int color) {
+        event.registerFluidType(new FluidRendererExtension(color, ClientEventHandler.WATER_STILL,
+            ClientEventHandler.WATER_FLOW, null, null), type);
     }
 }

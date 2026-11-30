@@ -44,8 +44,11 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -85,6 +88,14 @@ public final class IndustrialMaterials {
     public static final DeferredItem<Item> INDUSTRIAL_BILLET = ITEMS.registerSimpleItem("industrial_steel_billet");
     public static final DeferredItem<Item> TUNGSTEN_BILLET = ITEMS.registerSimpleItem("tungsten_steel_billet");
     public static final DeferredItem<Item> OILED_CHARCOAL = registerFuel("oiled_charcoal", 6000);
+    static final DeferredItem<Item> FUEL_CANISTER =
+        ITEMS.registerSimpleItem("fuel_canister", new Item.Properties().stacksTo(1));
+    static final DeferredItem<Item> FURNACE_COAL_TAR_CANISTER = filledFuelCanister("furnace_coal_tar_canister");
+    static final DeferredItem<Item> SHALE_FUEL_OIL_CANISTER = filledFuelCanister("shale_fuel_oil_canister");
+    public static final FluidHolder<BaseFlowingFluid> FURNACE_COAL_TAR =
+        registerFuelOil("furnace_coal_tar", FURNACE_COAL_TAR_CANISTER, 1150, 5000);
+    public static final FluidHolder<BaseFlowingFluid> SHALE_FUEL_OIL =
+        registerFuelOil("shale_fuel_oil", SHALE_FUEL_OIL_CANISTER, 950, 2000);
     private static final DeferredRegister<ArmorMaterial> ARMOR = DeferredRegister.create(Registries.ARMOR_MATERIAL, NS);
     private static final net.minecraft.core.Holder<ArmorMaterial> CHROMATIC_ARMOR = ARMOR.register("chromatic_steel", () ->
         new ArmorMaterial(Map.of(ArmorItem.Type.HELMET, 3, ArmorItem.Type.CHESTPLATE, 8, ArmorItem.Type.LEGGINGS, 6,
@@ -100,16 +111,27 @@ public final class IndustrialMaterials {
     static {
         ITEMS.registerSimpleItem("raw_coal_powder");
         ITEMS.registerSimpleItem("wet_coal_briquette");
-        registerFuel("coal_briquette", 7200);
+        registerFuel("coal_briquette", 10800);
         ITEMS.registerSimpleItem("sealed_coal_packet");
-        registerFuel("metallurgical_coke", 9000);
+        registerFuel("metallurgical_coke", 8000);
+        ITEMS.registerSimpleItem("steel_condenser_head");
+        ITEMS.registerSimpleItem("advanced_condenser_head");
+        ITEMS.registerSimpleItem("ore/oil_shale");
+        var oilShaleOre = BLOCKS.registerSimpleBlock("ore/oil_shale/shale",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COAL_ORE).requiresCorrectToolForDrops());
+        ITEMS.registerSimpleBlockItem(oilShaleOre);
         for (String name : List.of("industrial_steel_double_ingot", "industrial_steel_sheet", "rolling_die",
                 "tungsten_concentrate", "tungsten_pellet", "tungsten_charge",
-                "poor_copper_concentrate", "normal_copper_concentrate", "rich_copper_concentrate",
+                "poor_copper_concentrate", "normal_copper_concentrate", "rich_copper_concentrate", "small_copper_concentrate",
                 "refined_kaolin", "kaolin_tailings", "refractory_grog", "unfired_grog_channel", "unfired_grog_fire_brick",
                 "cassiterite_concentrate", "cassiterite_charge", "chromite_grit", "chromite_concentrate", "chromite_charge",
                 "unsealed_coal_packet")) {
             ITEMS.registerSimpleItem(name);
+        }
+        for (String metal : List.of("iron", "zinc", "bismuth", "nickel", "silver", "gold")) {
+            for (String grade : List.of("small", "poor", "normal", "rich")) {
+                ITEMS.registerSimpleItem(grade + "_" + metal + "_concentrate");
+            }
         }
         for (String part : List.of("double_ingot", "sheet", "double_sheet", "unfinished_helmet",
                 "unfinished_chestplate", "unfinished_greaves", "unfinished_boots")) ITEMS.registerSimpleItem("chromatic_steel_" + part);
@@ -123,6 +145,24 @@ public final class IndustrialMaterials {
         return ITEMS.registerItem(name, properties -> new Item(properties) {
             @Override public int getBurnTime(ItemStack stack, @Nullable RecipeType<?> recipeType) { return ticks; }
         });
+    }
+
+    private static DeferredItem<Item> filledFuelCanister(String name) {
+        return ITEMS.registerItem(name, properties -> new Item(properties.stacksTo(1).craftRemainder(FUEL_CANISTER.get())));
+    }
+
+    private static FluidHolder<BaseFlowingFluid> registerFuelOil(String name, Supplier<Item> canister, int density, int viscosity) {
+        return RegistrationHelpers.registerFluid(TYPES, FLUIDS, name, name, "flowing_" + name,
+            properties -> properties.bucket(canister),
+            () -> new FluidType(FluidType.Properties.create().descriptionId("fluid." + NS + "." + name)
+                .canConvertToSource(false).canHydrate(false).density(density).viscosity(viscosity)) {
+                // Fluid Logistics uses Fluid.getBucket() for its fuel lookup.
+                @Override public ItemStack getBucket(FluidStack stack) { return ItemStack.EMPTY; }
+            }, BaseFlowingFluid.Source::new, BaseFlowingFluid.Flowing::new);
+    }
+
+    public static boolean isFuelOil(Fluid fluid) {
+        return FURNACE_COAL_TAR.getSource().isSame(fluid) || SHALE_FUEL_OIL.getSource().isSame(fluid);
     }
 
     private static void armor(String part, ArmorItem.Type type, int durability) {
@@ -202,6 +242,7 @@ public final class IndustrialMaterials {
     static void register(IEventBus bus) {
         MACHINES.register(bus);
         bus.addListener(MineSteamEngine::capabilities);
+        bus.addListener(IndustrialMaterials::canisterCapabilities);
         ITEMS.register(bus);
         BLOCKS.register(bus);
         FLUIDS.register(bus);
@@ -210,6 +251,11 @@ public final class IndustrialMaterials {
         OUTPUT_MODIFIERS.register(bus);
         bus.addListener(IndustrialMaterials::setup);
         bus.addListener(IndustrialMaterials::creativeTab);
+    }
+
+    private static void canisterCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> new FuelCanisterHandler(stack),
+            FUEL_CANISTER, FURNACE_COAL_TAR_CANISTER, SHALE_FUEL_OIL_CANISTER);
     }
 
     private static void setup(FMLCommonSetupEvent event) {

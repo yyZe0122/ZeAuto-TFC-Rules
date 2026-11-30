@@ -40,8 +40,15 @@
     "PumpkinStaffCastMixin", "PumpkinStaffDirectDamageMixin", "PumpkinStaffProjectileMixin", "PumpkinStaffBlastDamageMixin",
     "WroughtAxeAttackMixin",
     "EquipmentTradeMixin", "MerchantOfferAccessor",
-    "OrcaFoodMixin", "BunfungusFoodMixin", "TigerFoodMixin", "GrizzlyHoneyMixin", "PiglinCurrencyMixin", "MerchantFoodMixin", "SheepWoolMixin", "RaccoonCurrencyMixin", "HummingbirdFeederMixin", "TribeTradeMixin", "TribeFoodMixin", "MonsterEquipmentDropMixin", "MechanicalCasingMixin", "RidingRodMixin", "RidingRodRepairMixin", "GolemRepairMixin", "DisplayLootMixin"
+    "OrcaFoodMixin", "BunfungusFoodMixin", "TigerFoodMixin", "GrizzlyHoneyMixin", "PiglinCurrencyMixin", "MerchantFoodMixin", "SheepWoolMixin", "RaccoonCurrencyMixin", "HummingbirdFeederMixin", "TribeTradeMixin", "TribeFoodMixin", "MonsterEquipmentDropMixin", "MechanicalCasingMixin", "RidingRodMixin", "RidingRodRepairMixin", "GolemRepairMixin", "DisplayLootMixin",
+    "CookeryMillstoneInputMixin", "CookeryMillstoneFoodMixin", "BlazeLambChopMixin",
+    "LargeVesselCellarMixin", "LargeVesselCellarMixin$BlockHooks", "CellarWallNotifyMixin", "OverburdenVesselMixin", "PlanterPerennialMixin",
+    "KtfccBushTimerMixin", "OvenFuelValidationMixin",
+    "ManualCoalPacketCrafterMixin", "FuelBucketFillingMixin",
+    "FurnaceIgnitionUseMixin", "TfcServerConfigMixin", "TfcForgeEventsMixin", "OvenFireStartMixin", "StartFireRuleMixin",
+    "FlintAndPyriteUseMixin", "FirestarterUseMixin", "FlintAndSteelUseMixin", "SharkToothArrowMixin", "SharkToothArrowAccess",
+    "SharkToothArrowPickupMixin"
   ],
-  "client": ["AnvilScreenAssistMixin", "PublicWaypointMapMixin", "PublicWaypointReaderMixin", "PublicWaypointCollectorMixin", "PublicWaypointConversionMixin", "SurvivalRecipeBookMixin", "ChunkMarkMapMixin", "WaypointKeyMixin", "QuarryPonderMixin", "PipePonderMixin", "ArrayParticlesMixin", "ArrayRuneGlowMixin", "FirmalifeHandbookPackMixin", "HandbookItemHoverMixin", "HandbookEntitySearchMixin", "HandbookResultPageMixin", "HandbookControlsMixin", "RadarDefaultsMixin", "RadarItemLabelMixin", "ItemHeatDisplayMixin", "HeatedBasinLabelMixin", "LightCrossbowHandsMixin", "client.StatFormatMixin"],
+  "client": ["AnvilScreenAssistMixin", "PublicWaypointMapMixin", "PublicWaypointReaderMixin", "PublicWaypointCollectorMixin", "PublicWaypointConversionMixin", "SurvivalRecipeBookMixin", "ChunkMarkMapMixin", "WaypointKeyMixin", "QuarryPonderMixin", "PipePonderMixin", "ArrayParticlesMixin", "ArrayRuneGlowMixin", "FirmalifeHandbookPackMixin", "HandbookItemHoverMixin", "HandbookEntitySearchMixin", "HandbookResultPageMixin", "HandbookControlsMixin", "RadarDefaultsMixin", "RadarItemLabelMixin", "ItemHeatDisplayMixin", "HeatedBasinLabelMixin", "LightCrossbowHandsMixin", "client.StatFormatMixin", "SewingJeiCategoryMixin"],
   "injectors": {"defaultRequire": 1}
 }

@@ -111,7 +111,9 @@
     "minecraft:fishing_rod": "tfc:jute_fiber"
   },
   "retired_resources": [
+    "minecraft:blast_furnace",
     "minecraft:copper_ingot",
+    "minecraft:furnace",
     "minecraft:gold_ingot",
     "minecraft:iron_ingot",
     "minecraft:raw_copper",
@@ -119,7 +121,8 @@
     "minecraft:raw_gold",
     "minecraft:raw_gold_block",
     "minecraft:raw_iron",
-    "minecraft:raw_iron_block"
+    "minecraft:raw_iron_block",
+    "minecraft:smoker"
   ],
   "loot_materials": {
     "minecraft:iron_ingot": "tfc:ore/small_hematite",

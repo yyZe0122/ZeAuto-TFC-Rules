@@ -1,0 +1,11 @@
+{
+  "parent": "mc_mod_rules:block/steel_food_vessel_opened",
+  "overrides": [
+    {
+      "predicate": {
+        "mc_mod_rules:sealed": 1.0
+      },
+      "model": "mc_mod_rules:block/steel_food_vessel_sealed"
+    }
+  ]
+}

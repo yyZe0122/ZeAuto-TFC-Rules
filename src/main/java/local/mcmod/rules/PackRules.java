@@ -18,6 +18,7 @@ public final class PackRules {
     public PackRules(IEventBus modBus) {
         PackCraftingRecipes.register(modBus);
         PackArmory.register(modBus);
+        StoneWeapons.register(modBus);
         SurvivalEquipment.register(modBus);
         OreGeneration.register(modBus);
         modBus.addListener(CreatureResources::forestForage);
@@ -49,6 +50,7 @@ public final class PackRules {
         NeoForge.EVENT_BUS.addListener(NaturalEnemies::publish);
         NeoForge.EVENT_BUS.addListener(NaturalEnemies::unload);
         IndustrialMaterials.register(modBus);
+        MetalFoodVesselBlock.register(modBus);
         modBus.addListener(QuarryDrill::register);
         NeoForge.EVENT_BUS.addListener(QuarrySupports::tick);
         AncientArrays.ATTACHMENTS.register(modBus);

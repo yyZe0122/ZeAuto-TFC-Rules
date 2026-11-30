@@ -1,0 +1,9 @@
+{
+  "parent": "tfc:block/large_vessel_opened",
+  "textures": {
+    "side": "mc_mod_rules:block/steel_food_vessel/side",
+    "bottom": "mc_mod_rules:block/steel_food_vessel/bottom",
+    "top": "mc_mod_rules:block/steel_food_vessel/top",
+    "particle": "mc_mod_rules:block/steel_food_vessel/side"
+  }
+}

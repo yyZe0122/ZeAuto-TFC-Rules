@@ -37,6 +37,10 @@ abstract class AnvilPlanMixin implements AnvilJob {
     @Unique private UUID mcmod$smith;
     @Unique private long mcmod$workpieceVersion;
 
+    @Override public UUID mcmod$smith() {
+        return mcmod$smith;
+    }
+
     @Override public long mcmod$workpieceVersion() {
         return mcmod$workpieceVersion;
     }
@@ -49,13 +53,18 @@ abstract class AnvilPlanMixin implements AnvilJob {
         anvil.markForSync();
     }
 
-    @Override public void mcmod$syncWorkpieceVersion(long version) {
+    @Override public void mcmod$syncWorkpiece(long version, UUID smith) {
         mcmod$workpieceVersion = version;
+        mcmod$smith = smith;
     }
 
     @Override public void mcmod$selected(ServerPlayer player, ResourceLocation plan) {
-        var recipe = ((AnvilBlockEntity) (Object) this).getMainInputForging().getRecipe();
-        if (recipe != null && recipe == AnvilRecipe.byId(plan)) mcmod$smith = player.getUUID();
+        var anvil = (AnvilBlockEntity) (Object) this;
+        var recipe = anvil.getMainInputForging().getRecipe();
+        if (recipe != null && recipe == AnvilRecipe.byId(plan) && !player.getUUID().equals(mcmod$smith)) {
+            mcmod$smith = player.getUUID();
+            anvil.markForSync();
+        }
     }
 
     @Override public void mcmod$closed(ServerPlayer player) {
@@ -68,10 +77,10 @@ abstract class AnvilPlanMixin implements AnvilJob {
             ForgingCapability.clearRecipeIfNotWorked(stack);
             if (previous != null && anvil.getMainInputForging().getRecipe() == null) {
                 mcmod$bumpWorkpieceVersion();
-            } else {
-                anvil.markForSync();
+                return;
             }
         }
+        anvil.markForSync();
     }
 
     @WrapOperation(method = "chooseRecipe", at = @At(value = "INVOKE", target = mcmod$SET_RECIPE))
@@ -144,12 +153,12 @@ abstract class AnvilPlanMixin implements AnvilJob {
         target = "Lnet/dries007/tfc/common/blockentities/AnvilBlockEntity;lastRecipe:Lnet/minecraft/resources/ResourceLocation;"),
         require = 2, allow = 2)
     private void mcmod$skipPreviousPlan(AnvilBlockEntity anvil, ResourceLocation plan) {
-        // Multi-recipe and weldable inputs must be selected explicitly for each workpiece.
+        // Inputs outside the iron-bloom exception must be selected explicitly for each workpiece.
     }
 
     @Redirect(method = "setAndUpdateSlots", at = @At(value = "INVOKE",
         target = "Lnet/dries007/tfc/common/recipes/AnvilRecipe;getAll(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;I)Ljava/util/List;"))
-    private List<RecipeHolder<AnvilRecipe>> mcmod$onlyAutoSelectNonWeldableUnique(Level level, ItemStack stack, int tier) {
+    private List<RecipeHolder<AnvilRecipe>> mcmod$onlyAutoSelectIronBlooms(Level level, ItemStack stack, int tier) {
         var unique = AnvilRules.findAutoUniqueRecipe(level, stack, tier);
         return unique == null ? List.of() : List.of(unique);
     }

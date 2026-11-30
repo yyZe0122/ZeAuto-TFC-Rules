@@ -16,12 +16,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = MillstoneBlockEntity.class, remap = false)
 abstract class MillstoneFoodMixin {
     @Inject(method = "process", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;shrink(I)V"))
-    private void mcmod$saveGrain(CallbackInfo ci, @Local(ordinal = 0) ItemStack input, @Share("grain") LocalRef<ItemStack> saved) {
-        saved.set(input.is(GrainMilling.GRAINS) ? input.copyWithCount(1) : ItemStack.EMPTY);
+    private void mcmod$snapshotFood(CallbackInfo ci, @Local(ordinal = 0) ItemStack input, @Share("foodInput") LocalRef<ItemStack> saved) {
+        saved.set(GrainMilling.snapshot(input));
     }
 
     @ModifyExpressionValue(method = "process", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/kinetics/millstone/MillingRecipe;rollResults(Lnet/minecraft/util/RandomSource;)Ljava/util/List;"))
-    private List<ItemStack> mcmod$millFreshness(List<ItemStack> results, @Share("grain") LocalRef<ItemStack> saved) {
+    private List<ItemStack> mcmod$millFreshness(List<ItemStack> results, @Share("foodInput") LocalRef<ItemStack> saved) {
         return GrainMilling.carryFood(saved.get(), results);
     }
 }

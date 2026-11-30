@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mc_mod_rules:item/normal_silver_concentrate"
+  }
+}

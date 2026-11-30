@@ -95,8 +95,10 @@ public final class NestingRules {
     }
 
     public static boolean blocksStorageInsertion(IItemHandler destination, int slot, ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        if (VesselPreservation.isMetalVessel(stack)) return true;
         // Curios validates worn equipment against its slot type. The handler is the wearer's inventory.
-        if (stack.isEmpty() || destination instanceof IDynamicStackHandler) return false;
+        if (destination instanceof IDynamicStackHandler) return false;
         if (isBag(stack)) return true;
         boolean backpack = destination instanceof BackpackInventoryHandler;
         if (backpack && !ItemSizeManager.get(stack).getSize(stack).isEqualOrSmallerThan(Size.VERY_LARGE)) return true;

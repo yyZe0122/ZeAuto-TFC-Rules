@@ -9,6 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -106,6 +107,7 @@ public final class MineSteamEngine extends HorizontalKineticBlock implements IBE
         private boolean running;
         private boolean syncPending;
         private int burnTime;
+        private int waterPhase;
         private final ItemStackHandler fuel = new ItemStackHandler(1) {
             @Override public boolean isItemValid(int slot, ItemStack stack) {
                 return !stack.isEmpty() && !stack.hasCraftingRemainingItem() && stack.getBurnTime(RecipeType.SMELTING) > 0;
@@ -134,8 +136,14 @@ public final class MineSteamEngine extends HorizontalKineticBlock implements IBE
             }
             boolean ready = hasWater && burnTime > 0;
             if (ready) {
-                water.drain(1, FluidAction.EXECUTE);
                 burnTime--;
+                if (++waterPhase >= 3) {
+                    waterPhase = 0;
+                    water.drain(1, FluidAction.EXECUTE);
+                } else {
+                    // Burn time and water phase still need saving between drains.
+                    contentsChanged();
+                }
             }
             if (running != ready) {
                 running = ready;
@@ -166,6 +174,7 @@ public final class MineSteamEngine extends HorizontalKineticBlock implements IBE
             tag.put("Water", water.writeToNBT(lookup, new CompoundTag()));
             tag.put("Fuel", fuel.serializeNBT(lookup));
             tag.putInt("BurnTime", burnTime);
+            tag.putInt("WaterPhase", waterPhase);
             tag.putBoolean("Running", running);
         }
         @Override protected void read(CompoundTag tag, HolderLookup.Provider lookup, boolean packet) {
@@ -173,6 +182,7 @@ public final class MineSteamEngine extends HorizontalKineticBlock implements IBE
             water.readFromNBT(lookup, tag.getCompound("Water"));
             fuel.deserializeNBT(lookup, tag.getCompound("Fuel"));
             burnTime = tag.getInt("BurnTime");
+            waterPhase = Mth.clamp(tag.getInt("WaterPhase"), 0, 2);
             running = tag.getBoolean("Running");
         }
     }

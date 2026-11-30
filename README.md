@@ -14,9 +14,9 @@ ZeAuto_TFC Rules 是由 yyZe 维护的整合规则组件。它适配群峦传说
 python build.py --client-libs client/libraries --client-mods client/mods --server-libs server/libraries --server-mods server/mods --javac javac --output build
 ```
 
-构建产物为 `build/mc-mod-rules-1.0.0.jar`。将同一份 JAR 放入客户端与服务端的 `mods` 目录。
+构建产物为 `build/mc-mod-rules-1.1.0.jar`。将同一份 JAR 放入客户端与服务端的 `mods` 目录。
 
-组件源码采用 GPL-3.0-or-later，全文见 [LICENSE](LICENSE)。11 张源自 TerraFirmaCraft 4.2.16 的贴图保留 [EUPL-1.2](EUPL-1.2.txt)，路径和修改记录见 [第三方声明](THIRD-PARTY-NOTICES.txt)。
+组件源码采用 GPL-3.0-or-later，全文见 [LICENSE](LICENSE)。44 张源自 TerraFirmaCraft 4.2.16 的贴图保留 [EUPL-1.2](EUPL-1.2.txt)，路径和修改记录见 [第三方声明](THIRD-PARTY-NOTICES.txt)。
 
 ## English
 
@@ -30,6 +30,6 @@ Run from the component directory with your installation paths. You can omit `--j
 python build.py --client-libs client/libraries --client-mods client/mods --server-libs server/libraries --server-mods server/mods --javac javac --output build
 ```
 
-The build writes `build/mc-mod-rules-1.0.0.jar`. Install the same JAR in the client and server `mods` directories.
+The build writes `build/mc-mod-rules-1.1.0.jar`. Install the same JAR in the client and server `mods` directories.
 
-The component source uses GPL-3.0-or-later. See [LICENSE](LICENSE). Eleven textures adapted from TerraFirmaCraft 4.2.16 retain [EUPL-1.2](EUPL-1.2.txt). See the [third-party notices](THIRD-PARTY-NOTICES.txt) for paths and modification details.
+The component source uses GPL-3.0-or-later. See [LICENSE](LICENSE). Forty-four textures adapted from TerraFirmaCraft 4.2.16 retain [EUPL-1.2](EUPL-1.2.txt). See the [third-party notices](THIRD-PARTY-NOTICES.txt) for paths and modification details.

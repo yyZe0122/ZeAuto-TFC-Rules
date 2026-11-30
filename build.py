@@ -74,9 +74,10 @@ def build(*, client_libs, client_mods, server_libs, server_mods, output, javac='
     create = find_jar(server_mods, 'create-1.*.jar')
     libraries = sorted(server_libs.rglob('*.jar'))
     mods = sorted(path for path in server_mods.glob('*.jar') if not path.name.startswith('mc-mod-rules-'))
-    joml = sorted((client_libs / 'org/joml').rglob('*.jar'))
+    glfw = find_jar(client_libs / 'org/lwjgl/lwjgl-glfw/3.3.3', 'lwjgl-glfw-3.3.3.jar')
+    client_libraries = [glfw, *sorted((client_libs / 'org/joml').rglob('*.jar'))]
     compile_inputs = list(dict.fromkeys([
-        client_neo, client_mc, jei, world_map, minimap, sodium, server_neo, create, *libraries, *mods, *joml]))
+        client_neo, client_mc, jei, world_map, minimap, sodium, server_neo, create, *libraries, *mods, *client_libraries]))
 
     sources = sorted((ROOT / 'src/main/java').rglob('*.java'))
     resources = sorted(path for path in RESOURCES.rglob('*') if path.is_file())
@@ -94,7 +95,7 @@ def build(*, client_libs, client_mods, server_libs, server_mods, output, javac='
         create_libs = extract_embedded(create, embedded, '*.jar')
         mixinextras = extract_embedded(server_neo, embedded, 'mixinextras-neoforge-*.jar')
         classpath = [client_neo, client_mc, jei, world_map, minimap, *xaero_lib, *sodium_api,
-                     *libraries, *mods, *create_libs, *mixinextras, *joml]
+                     *libraries, *mods, *create_libs, *mixinextras, *client_libraries]
         args = ['--release', '21', '-proc:none', '-encoding', 'UTF-8', '-g',
                 '-classpath', os.pathsep.join(path.as_posix() for path in classpath),
                 '-d', classes.as_posix(), *[path.as_posix() for path in sources]]

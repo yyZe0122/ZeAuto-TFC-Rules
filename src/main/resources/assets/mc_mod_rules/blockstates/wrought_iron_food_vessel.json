@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "sealed=false": {
+      "model": "mc_mod_rules:block/wrought_iron_food_vessel_opened"
+    },
+    "sealed=true": {
+      "model": "mc_mod_rules:block/wrought_iron_food_vessel_sealed"
+    }
+  }
+}

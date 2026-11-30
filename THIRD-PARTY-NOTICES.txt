@@ -1,4 +1,4 @@
-ZeAuto_TFC Rules 1.0.0
+ZeAuto_TFC Rules 1.1.0
 Third-party notices
 
 TerraFirmaCraft 4.2.16, CurseForge file 9569280
@@ -7,10 +7,13 @@ Original textures are licensed under EUPL-1.2.
 Release https://www.curseforge.com/minecraft/mc-mods/terrafirmacraft/files/9569280
 Source https://github.com/TerraFirmaCraft/TerraFirmaCraft/tree/f4162045b84ab3848a37db929cb826894e3f181b
 
-ZeAuto_TFC Rules recolored the nine item sprites and drew steel bands and
-rivets over the two rock brick textures on 2026-11-26. The editable PNGs
-are in src/main/resources/assets/mc_mod_rules/. The JAR includes the same
-PNGs under assets/mc_mod_rules/. Paths below are relative to that namespace:
+ZeAuto_TFC Rules includes 44 textures adapted from this release. The editable
+PNGs are in src/main/resources/assets/mc_mod_rules/ and are packaged under
+assets/mc_mod_rules/ in the JAR. The paths below are relative to those directories.
+
+Refractory materials and ore processing (11 PNGs, modified 2026-11-26)
+Added steel bands and rivets to the two rock brick textures and recolored the
+nine item sprites.
 
   textures/block/reinforced_dolomite_bricks.png
   textures/block/reinforced_silica_bricks.png
@@ -24,6 +27,51 @@ PNGs under assets/mc_mod_rules/. Paths below are relative to that namespace:
   textures/item/refractory_grog.png
   textures/item/unfired_grog_fire_brick.png
 
-Each PNG records its upstream texture path and modification date. The
-adaptations retain EUPL-1.2. The full license accompanies the source as
-EUPL-1.2.txt and the JAR as META-INF/licenses/EUPL-1.2.txt.
+Metal concentrate grades (25 PNGs, modified 2026-11-29)
+Recolored the native copper powder sprite for each metal and altered the
+pile shape and shading by grade.
+
+  textures/item/normal_bismuth_concentrate.png
+  textures/item/normal_gold_concentrate.png
+  textures/item/normal_iron_concentrate.png
+  textures/item/normal_nickel_concentrate.png
+  textures/item/normal_silver_concentrate.png
+  textures/item/normal_zinc_concentrate.png
+  textures/item/poor_bismuth_concentrate.png
+  textures/item/poor_gold_concentrate.png
+  textures/item/poor_iron_concentrate.png
+  textures/item/poor_nickel_concentrate.png
+  textures/item/poor_silver_concentrate.png
+  textures/item/poor_zinc_concentrate.png
+  textures/item/rich_bismuth_concentrate.png
+  textures/item/rich_gold_concentrate.png
+  textures/item/rich_iron_concentrate.png
+  textures/item/rich_nickel_concentrate.png
+  textures/item/rich_silver_concentrate.png
+  textures/item/rich_zinc_concentrate.png
+  textures/item/small_bismuth_concentrate.png
+  textures/item/small_copper_concentrate.png
+  textures/item/small_gold_concentrate.png
+  textures/item/small_iron_concentrate.png
+  textures/item/small_nickel_concentrate.png
+  textures/item/small_silver_concentrate.png
+  textures/item/small_zinc_concentrate.png
+
+Metal food vessels (8 PNGs, modified 2026-11-29)
+Recolored the ceramic large vessel faces with the steel and wrought iron
+palettes. Adapted the large vessel interface to three rows of six steel or
+four wrought iron slots and moved the player inventory down.
+
+  textures/block/steel_food_vessel/bottom.png
+  textures/block/steel_food_vessel/side.png
+  textures/block/steel_food_vessel/top.png
+  textures/block/wrought_iron_food_vessel/bottom.png
+  textures/block/wrought_iron_food_vessel/side.png
+  textures/block/wrought_iron_food_vessel/top.png
+  textures/gui/steel_food_vessel.png
+  textures/gui/wrought_iron_food_vessel.png
+
+Each PNG records its upstream texture path, modification date and license.
+The six vessel faces also record the upstream palette texture. The adaptations
+retain EUPL-1.2. The full license accompanies the source as EUPL-1.2.txt and
+the JAR as META-INF/licenses/EUPL-1.2.txt.

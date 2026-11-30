@@ -4,7 +4,7 @@ license="GPL-3.0-or-later"
 
 [[mods]]
 modId="mc_mod_rules"
-version="1.0.0"
+version="1.1.0"
 displayName="ZeAuto_TFC Rules"
 authors="yyZe"
 description='''Integration rules for ZeAuto_TFC covering metalworking, food freshness, storage, combat and world progression.'''

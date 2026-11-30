@@ -134,6 +134,13 @@ public final class CombatMobs {
 
     public static boolean isBoss(Mob mob) { return profile(mob).boss(); }
 
+    public static boolean blocksStoneProjectile(Mob mob) {
+        return switch (profile(mob).role()) {
+            case VETERAN, ELITE, GUARD, ROAM, SITE, WINDOW -> true;
+            default -> false;
+        };
+    }
+
     private static Phase phase(Mob boss, Profile profile) {
         var family = profile.family();
         var entry = profile.entity();

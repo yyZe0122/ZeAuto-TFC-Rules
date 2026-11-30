@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import mezz.jei.api.registration.IIngredientAliasRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import net.dries007.tfc.config.TFCConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -21,8 +22,9 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 @EventBusSubscriber(modid = "mc_mod_rules", value = Dist.CLIENT)
 public final class WorkshopHints {
     private record Group(String key, List<String> aliases, List<ResourceLocation> items) {}
+    private static final List<String> MINED_GRADES = List.of("poor", "normal", "rich");
     private static final List<Group> groups = new ArrayList<>();
-    private static final Map<ResourceLocation, String> hints = new HashMap<>();
+    private static final Map<ResourceLocation, List<String>> hints = new HashMap<>();
 
     static {
         group("copper_mill", "create:water_wheel create:shaft create:cogwheel create:large_cogwheel create:gearbox create:vertical_gearbox create:millstone", "铜期水磨", "铜期选矿", "copper-age water mill");
@@ -32,16 +34,36 @@ public final class WorkshopHints {
         group("copper", "tfc:ore/small_native_copper", "铜矿粒", "surface copper");
         group("malachite", "tfc:ore/small_malachite", "铜矿粒", "surface copper");
         group("tetra", "tfc:ore/small_tetrahedrite", "铜矿粒", "surface copper");
-        var minedCopper = new ArrayList<ResourceLocation>();
-        for (String ore : List.of("native_copper", "malachite", "tetrahedrite")) {
-            for (String grade : List.of("poor", "normal", "rich"))
-                minedCopper.add(ResourceLocation.fromNamespaceAndPath("tfc", "ore/" + grade + "_" + ore));
-        }
-        addGroup("copper_ore_processing", minedCopper, "铜矿选矿", "铜矿粉", "copper ore processing");
+        var copperOres = List.of("native_copper", "malachite", "tetrahedrite");
+        var otherOres = List.of("hematite", "magnetite", "limonite", "sphalerite", "bismuthinite",
+            "garnierite", "native_silver", "native_gold");
+        var surfaceOres = new ArrayList<>(copperOres);
+        surfaceOres.addAll(otherOres);
+        addGroup("copper_ore_processing", orePieces(copperOres, MINED_GRADES),
+            "铜矿选矿", "铜矿粉", "copper ore processing", alias("ore_processing"));
+        addGroup("metal_ore_processing", orePieces(otherOres, MINED_GRADES), alias("ore_processing"));
+        addGroup("small_ore_processing", orePieces(surfaceOres, List.of("small")), alias("surface_ore_processing"));
+        addGroup("magnetite_uses", orePieces(List.of("magnetite"), List.of("small", "poor", "normal", "rich")),
+            alias("magnetite_compass"), alias("magnetite_backpack"));
+        addGroup("cassiterite_ore_processing", orePieces(List.of("cassiterite"), MINED_GRADES),
+            alias("ore_processing"), alias("cassiterite_washing"));
+        group("small_cassiterite_processing", "tfc:ore/small_cassiterite",
+            alias("surface_ore_processing"), alias("cassiterite_washing"));
+
         group("copper_concentrate", "mc_mod_rules:poor_copper_concentrate mc_mod_rules:normal_copper_concentrate mc_mod_rules:rich_copper_concentrate",
-            "铜精矿", "copper concentrate");
+            "铜精矿", "copper concentrate", alias("concentrate_smelt"));
+        var minedConcentrates = new ArrayList<ResourceLocation>();
+        var smallConcentrates = new ArrayList<>(List.of(ResourceLocation.parse("mc_mod_rules:small_copper_concentrate")));
+        for (String metal : List.of("iron", "zinc", "bismuth", "nickel", "silver", "gold")) {
+            for (String grade : MINED_GRADES) {
+                minedConcentrates.add(ResourceLocation.fromNamespaceAndPath("mc_mod_rules", grade + "_" + metal + "_concentrate"));
+            }
+            smallConcentrates.add(ResourceLocation.fromNamespaceAndPath("mc_mod_rules", "small_" + metal + "_concentrate"));
+        }
+        addGroup("mined_concentrate", minedConcentrates, alias("concentrate_smelt"));
+        addGroup("small_concentrate", smallConcentrates, alias("concentrate_smelt"), alias("small_concentrate"));
         group("cassiterite_processing", "mc_mod_rules:cassiterite_concentrate",
-            "锡石水选", "cassiterite washing", "tin concentrate");
+            "锡石水选", "cassiterite washing", "tin concentrate", alias("concentrate_smelt"));
         group("concentrate_charge", "mc_mod_rules:cassiterite_charge",
             "锡石水选", "cassiterite washing", "tin concentrate");
         group("chromite_processing", "mc_mod_rules:chromite_concentrate",
@@ -60,6 +82,12 @@ public final class WorkshopHints {
         group("metallurgical_coke", "mc_mod_rules:metallurgical_coke", "冶金块焦", "metallurgical coke");
         group("unsealed_coal_packet", "mc_mod_rules:unsealed_coal_packet", "钢锤封包", "seal coal packet");
         group("clay", "tfc:plant/athyrium_fern tfc:plant/canna tfc:plant/goldenrod tfc:plant/pampas_grass tfc:plant/perovskia tfc:plant/water_canna", "找黏土", "找粘土", "clay indicator");
+        group("clay_from_sand", "tfc:sand/black tfc:sand/brown tfc:sand/green tfc:sand/pink tfc:sand/red tfc:sand/white tfc:sand/yellow",
+            alias("clay_washing"));
+        group("clay_from_claystone", "tfc:rock/gravel/claystone", alias("clay_washing"));
+        group("clay_from_shale", "tfc:rock/gravel/shale", alias("clay_washing"));
+        group("clay_from_kaolin_tailings", "mc_mod_rules:kaolin_tailings", alias("clay_washing"));
+        group("pyrite_sulfur", "tfc:ore/pyrite tfc:gem/pyrite tfc:powder/pyrite", alias("pyrite_sulfur"));
         var smallVessels = new ArrayList<>(List.of(ResourceLocation.parse("tfc:ceramic/vessel")));
         var largeVessels = new ArrayList<>(List.of(ResourceLocation.parse("tfc:ceramic/large_vessel")));
         for (var dye : DyeColor.values()) {
@@ -84,13 +112,22 @@ public final class WorkshopHints {
             "货船", "箱船", "chest boat", "river freight");
     }
 
+    private static List<ResourceLocation> orePieces(List<String> ores, List<String> grades) {
+        return ores.stream().flatMap(ore -> grades.stream().map(grade ->
+            ResourceLocation.fromNamespaceAndPath("tfc", "ore/" + grade + "_" + ore))).toList();
+    }
+
+    private static String alias(String key) {
+        return "mc_mod_rules.workshop.alias." + key;
+    }
+
     private static void group(String key, String names, String... aliases) {
         addGroup(key, java.util.Arrays.stream(names.split(" ")).map(ResourceLocation::parse).toList(), aliases);
     }
 
     private static void addGroup(String key, List<ResourceLocation> items, String... aliases) {
         groups.add(new Group(key, List.of(aliases), items));
-        for (var id : items) hints.put(id, key);
+        for (var id : items) hints.computeIfAbsent(id, item -> new ArrayList<>()).add(key);
     }
 
     private static Item item(ResourceLocation id) {
@@ -100,14 +137,29 @@ public final class WorkshopHints {
     @SubscribeEvent
     public static void tooltip(ItemTooltipEvent event) {
         var id = BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem());
-        var key = hints.get(id);
-        if (key != null) event.getToolTip().add(Component.translatable("mc_mod_rules.workshop." + key).withStyle(ChatFormatting.GRAY));
+        for (String key : hints.getOrDefault(id, List.of())) {
+            event.getToolTip().add(Component.translatable("mc_mod_rules.workshop." + key).withStyle(ChatFormatting.GRAY));
+        }
+        if (!id.getNamespace().equals("mc_mod_rules")) return;
+
+        int temperature = switch (id.getPath()) {
+            case "wet_coal_briquette" -> 200;
+            case "sealed_coal_packet" -> 1200;
+            case "ore/oil_shale" -> 500;
+            default -> 0;
+        };
+        if (temperature > 0) {
+            var heat = TFCConfig.CLIENT.heatTooltipStyle.get().formatColored(temperature);
+            var key = "mc_mod_rules.fuel." + id.getPath().replace('/', '.');
+            event.getToolTip().add(Component.translatable(key, heat).withStyle(ChatFormatting.GRAY));
+        }
     }
 
     static void registerAliases(IIngredientAliasRegistration registration) {
         for (var group : groups) {
+            var aliases = group.aliases().stream().map(key -> Component.translatable(key).getString()).toList();
             for (var id : group.items()) {
-                for (String alias : group.aliases()) registration.addAlias(item(id), alias);
+                registration.addAliases(item(id), aliases);
             }
         }
         material(registration, "tfc:metal/ingot/wrought_iron", "熟铁锭", "锻铁锭", "wrought iron ingot");
