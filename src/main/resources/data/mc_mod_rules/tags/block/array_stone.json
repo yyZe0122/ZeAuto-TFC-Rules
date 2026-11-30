@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#c:stones/raw",
+    "#c:stones/hardened",
+    "#c:stones/smooth",
+    "#c:cobblestones/normal",
+    "#c:cobblestones/mossy",
+    "#minecraft:base_stone_overworld",
+    "#minecraft:stone_bricks",
+    "minecraft:cobblestone",
+    "minecraft:mossy_cobblestone"
+  ]
+}

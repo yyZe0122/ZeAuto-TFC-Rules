@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mc_mod_rules:block/mine_steam_engine"
+    },
+    "facing=east": {
+      "model": "mc_mod_rules:block/mine_steam_engine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mc_mod_rules:block/mine_steam_engine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mc_mod_rules:block/mine_steam_engine",
+      "y": 270
+    }
+  }
+}

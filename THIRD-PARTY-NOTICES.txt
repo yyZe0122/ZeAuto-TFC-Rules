@@ -1,0 +1,29 @@
+ZeAuto_TFC Rules 1.0.0
+Third-party notices
+
+TerraFirmaCraft 4.2.16, CurseForge file 9569280
+Copyright AlcatrazEscapee and the TerraFirmaCraft contributors.
+Original textures are licensed under EUPL-1.2.
+Release https://www.curseforge.com/minecraft/mc-mods/terrafirmacraft/files/9569280
+Source https://github.com/TerraFirmaCraft/TerraFirmaCraft/tree/f4162045b84ab3848a37db929cb826894e3f181b
+
+ZeAuto_TFC Rules recolored the nine item sprites and drew steel bands and
+rivets over the two rock brick textures on 2026-11-26. The editable PNGs
+are in src/main/resources/assets/mc_mod_rules/. The JAR includes the same
+PNGs under assets/mc_mod_rules/. Paths below are relative to that namespace:
+
+  textures/block/reinforced_dolomite_bricks.png
+  textures/block/reinforced_silica_bricks.png
+  textures/item/cassiterite_charge.png
+  textures/item/cassiterite_concentrate.png
+  textures/item/chromite_charge.png
+  textures/item/chromite_concentrate.png
+  textures/item/chromite_grit.png
+  textures/item/kaolin_tailings.png
+  textures/item/refined_kaolin.png
+  textures/item/refractory_grog.png
+  textures/item/unfired_grog_fire_brick.png
+
+Each PNG records its upstream texture path and modification date. The
+adaptations retain EUPL-1.2. The full license accompanies the source as
+EUPL-1.2.txt and the JAR as META-INF/licenses/EUPL-1.2.txt.

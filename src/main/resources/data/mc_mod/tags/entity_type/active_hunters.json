@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:black_bear",
+    "tfc:cougar",
+    "tfc:crocodile",
+    "tfc:direwolf",
+    "tfc:grizzly_bear",
+    "tfc:hyena",
+    "tfc:lion",
+    "tfc:panther",
+    "tfc:polar_bear",
+    "tfc:sabertooth",
+    "tfc:tiger",
+    "tfc:wolf",
+    "alexsmobs:alligator_snapping_turtle",
+    "alexsmobs:anaconda",
+    "alexsmobs:crocodile",
+    "alexsmobs:enderiophage",
+    "alexsmobs:froststalker",
+    "alexsmobs:grizzly_bear",
+    "alexsmobs:hammerhead_shark",
+    "alexsmobs:komodo_dragon",
+    "alexsmobs:rattlesnake",
+    "alexsmobs:sea_bear",
+    "alexsmobs:tiger",
+    "alexsmobs:tusklin"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:enderman",
+    "minecraft:zombified_piglin",
+    "mowziesmobs:grottol",
+    "mowziesmobs:baby_foliaath",
+    "mowziesmobs:umvuthana_crane",
+    "alexsmobs:bone_serpent_part",
+    "alexsmobs:centipede_body",
+    "alexsmobs:centipede_tail",
+    "alexsmobs:void_worm_part",
+    "alexsmobs:murmur_head"
+  ]
+}

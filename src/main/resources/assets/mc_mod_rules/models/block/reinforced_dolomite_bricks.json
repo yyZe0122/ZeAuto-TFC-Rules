@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "mc_mod_rules:block/reinforced_dolomite_bricks"
+  }
+}
